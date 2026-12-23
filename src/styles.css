@@ -1,0 +1,390 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #f5f6f8;
+  --border: #d8dde6;
+  --text: #1b2230;
+  --muted: #606b80;
+  --accent: #2563eb;
+  --danger: #dc2626;
+  --row-active: #e8f0fe;
+  --row-selected: #f4f8ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1e1f22;
+    --surface: #25272b;
+    --border: #3a3d45;
+    --text: #e6e8ec;
+    --muted: #9aa0ad;
+    --accent: #60a5fa;
+    --danger: #ef4444;
+    --row-active: #27364f;
+    --row-selected: #232b38;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 12px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.btn {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-sm {
+  padding: 2px 8px;
+  font-size: 11px;
+  margin-left: auto;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-recording {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+.btn-export {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+.search-input,
+.text-input,
+.text-area {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+.search-input {
+  min-width: 180px;
+  flex: 1 1 200px;
+  max-width: 340px;
+}
+
+.text-area {
+  width: 100%;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.export-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.export-fields {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.export-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.export-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.notice {
+  padding: 8px 12px;
+  background: #fef3c7;
+  color: #78350f;
+  border-bottom: 1px solid #f59e0b;
+}
+
+.workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(320px, 1.1fr) minmax(300px, 1fr);
+  min-height: 0;
+}
+
+.table-pane {
+  overflow: auto;
+  border-right: 1px solid var(--border);
+}
+
+.req-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.req-table th,
+.req-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.req-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  font-weight: 600;
+  z-index: 1;
+}
+
+.req-table tbody tr {
+  cursor: pointer;
+}
+
+.req-table tbody tr:hover {
+  background: var(--row-selected);
+}
+
+.req-table tbody tr.row-selected {
+  background: var(--row-selected);
+}
+
+.req-table tbody tr.row-active {
+  background: var(--row-active);
+}
+
+.col-check {
+  width: 30px;
+  text-align: center !important;
+}
+
+.col-method {
+  width: 64px;
+}
+
+.col-status {
+  width: 60px;
+}
+
+.col-type {
+  width: 64px;
+}
+
+.col-time {
+  width: 68px;
+  text-align: right !important;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.note-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d97706;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.badge-2xx {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-3xx {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge-4xx {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-5xx {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.empty-cell,
+.empty-detail {
+  padding: 24px 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.detail-pane {
+  overflow: auto;
+  background: var(--bg);
+}
+
+.detail-content {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.method-pill {
+  font-weight: 700;
+}
+
+.detail-url {
+  word-break: break-all;
+  color: var(--muted);
+}
+
+.note-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.note-label {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.section {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.section summary {
+  padding: 6px 10px;
+  background: var(--surface);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.kv-table tr {
+  border-top: 1px solid var(--border);
+}
+
+.kv-key {
+  width: 160px;
+  padding: 4px 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--muted);
+  vertical-align: top;
+  word-break: break-word;
+}
+
+.kv-val {
+  padding: 4px 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.code-block {
+  margin: 0;
+  padding: 8px;
+  border-top: 1px solid var(--border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
