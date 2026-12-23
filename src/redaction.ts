@@ -1,6 +1,16 @@
 import type { CapturedRequest, HeaderEntry } from './types';
 
-const SENSITIVE_HEADERS = new Set(['authorization', 'cookie', 'set-cookie']);
+const SENSITIVE_HEADERS = new Set([
+  'authorization',
+  'cookie',
+  'set-cookie',
+  'proxy-authorization',
+  'x-api-key',
+  'api-key',
+  'x-auth-token',
+  'x-csrf-token',
+  'x-xsrf-token',
+]);
 
 export function redactHeaders(headers: HeaderEntry[], redactSecrets: boolean): HeaderEntry[] {
   if (!redactSecrets) {
