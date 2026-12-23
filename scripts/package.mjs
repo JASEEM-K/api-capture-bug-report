@@ -25,7 +25,7 @@ if (process.platform === 'win32') {
     [
       '-NoProfile',
       '-Command',
-      `Compress-Archive -Path '${distDir}\\*' -DestinationPath '${archivePath}' -Force`,
+      `$ProgressPreference = 'SilentlyContinue'; Compress-Archive -Path '${distDir}\\*' -DestinationPath '${archivePath}' -Force`,
     ],
     { stdio: 'inherit' },
   );

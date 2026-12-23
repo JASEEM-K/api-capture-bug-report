@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
   "name": "API Capture & Bug Report",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "minimum_chrome_version": "116",
   "description": "Capture selected network requests in DevTools and export a self-contained HTML bug report.",
   "icons": {
     "16": "icons/icon-16.png",

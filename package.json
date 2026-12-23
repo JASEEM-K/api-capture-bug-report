@@ -1,6 +1,9 @@
 {
   "name": "api-capture-bug-report",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "Chrome DevTools extension to capture selected HTTP requests and export a self-contained HTML bug report.",
+  "author": "Jaseem",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {
